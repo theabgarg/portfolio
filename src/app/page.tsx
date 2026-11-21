@@ -1,6 +1,7 @@
 import { FileIcon, GitHubIcon, LinkedInIcon, MailIcon } from "@/components/Icons";
 import SiteHeader from "@/components/SiteHeader";
 import { EXPERIENCE, PROFILE, PROJECTS } from "@/data/profile";
+import { formatPostDate, getPosts } from "@/lib/blog";
 import Image from "next/image";
 import styles from "./page.module.css";
 
@@ -11,7 +12,9 @@ const HERO_LINKS = [
   { label: "Resume (PDF)", href: PROFILE.resumeUrl, Icon: FileIcon, external: false },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const posts = await getPosts();
+
   return (
     <div className={styles.pageRoot}>
       <SiteHeader />
@@ -48,6 +51,34 @@ export default function HomePage() {
               ))}
             </ul>
           </div>
+        </section>
+
+        <section id="writing" className={styles.section} aria-labelledby="writing-title">
+          <h2 id="writing-title" className={styles.sectionTitle}>Writing</h2>
+          <ul className={styles.cardList}>
+            {posts.map((post, index) => (
+              <li
+                key={post.url}
+                className={`${styles.card} ${index === 0 ? styles.cardFeatured : ""}`}
+              >
+                {index === 0 && <span className={styles.badge}>Featured</span>}
+                <h3 className={styles.cardTitle}>
+                  <a className={styles.stretchedLink} href={post.url}>
+                    {post.title}
+                  </a>
+                </h3>
+                <p className={styles.cardMeta}>
+                  <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+                </p>
+                {index === 0 && <p className={styles.cardText}>{post.description}</p>}
+              </li>
+            ))}
+          </ul>
+          <p className={styles.sectionFoot}>
+            <a className={styles.textLink} href={PROFILE.links.blog}>
+              All posts on blog.theabgarg.com
+            </a>
+          </p>
         </section>
 
         <section id="projects" className={styles.section} aria-labelledby="projects-title">
