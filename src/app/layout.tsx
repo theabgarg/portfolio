@@ -4,45 +4,40 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
 
+const SITE_URL = "https://theabgarg.com";
 const SITE_TITLE = "Abhishek Garg — Frontend Engineer, Real-Time Trading UIs";
 const SITE_DESCRIPTION =
   "Abhishek Garg is a frontend engineer building real-time trading interfaces with React, TypeScript, and Web Workers.";
 
+// The Open Graph / Twitter image comes from ./opengraph-image.tsx.
 export const metadata: Metadata = {
-  metadataBase: new URL("https://theabgarg.com"),
+  metadataBase: new URL(SITE_URL),
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   keywords: [
-    "Software Engineer",
     "Abhishek Garg",
     "theabgarg",
-    "Web Developer",
+    "Frontend Engineer",
+    "Real-time trading UI",
     "React",
-    "Next.js",
-    "Golang",
+    "TypeScript",
+    "Web Workers",
+    "WebSockets",
   ],
-  authors: [{ name: PROFILE.name }],
+  authors: [{ name: PROFILE.name, url: SITE_URL }],
   alternates: { canonical: "/" },
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     type: "website",
-    url: "https://theabgarg.com",
-    siteName: "Abhishek Portfolio",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: SITE_TITLE,
-      },
-    ],
+    url: SITE_URL,
+    siteName: PROFILE.name,
+    locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: ["/og-image.jpg"],
   },
 };
 
