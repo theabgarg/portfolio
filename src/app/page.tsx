@@ -126,24 +126,22 @@ export default async function HomePage() {
                 </ul>
                 <div className={styles.cardLinks}>
                   {project.repo && (
-                    <a href={project.repo} aria-label={`${project.title} source on GitHub`}>
+                    <a href={project.repo}>
                       <GitHubIcon className={styles.icon} />
-                      Repo
+                      Repo<span className={styles.srOnly}> for {project.title} on GitHub</span>
                     </a>
                   )}
                   {project.npm && (
-                    <a
-                      href={`https://www.npmjs.com/package/${project.npm}`}
-                      aria-label={`${project.title} on npm`}
-                    >
+                    <a href={`https://www.npmjs.com/package/${project.npm}`}>
                       <ArrowIcon className={styles.icon} />
-                      npm
+                      npm<span className={styles.srOnly}> package {project.title}</span>
                     </a>
                   )}
                   {project.demo && (
-                    <a href={project.demo} aria-label={`${project.title} live demo`}>
+                    <a href={project.demo}>
                       <ArrowIcon className={styles.icon} />
-                      Live demo
+                      {project.demoLabel ?? "Live demo"}
+                      <span className={styles.srOnly}> for {project.title}</span>
                     </a>
                   )}
                 </div>

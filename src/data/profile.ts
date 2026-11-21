@@ -11,6 +11,7 @@ export interface ProjectItem {
   tags: string[];
   repo?: string;
   demo?: string;
+  demoLabel?: string;
   /** npm package name; its weekly downloads are fetched at build time. */
   npm?: string;
   /** Hand-supplied figure for projects without a public counter. */
@@ -96,6 +97,8 @@ export const PROJECTS: ProjectItem[] = [
     tags: ["Node.js", "CLI", "sharp", "svgo"],
     repo: "https://github.com/theabgarg/minyimg",
     npm: "minyimg",
+    demo: "/projects/minyimg",
+    demoLabel: "Before / after",
   },
   {
     title: "a11y-panel",
@@ -104,5 +107,6 @@ export const PROJECTS: ProjectItem[] = [
     tags: ["React", "TypeScript", "Accessibility"],
     repo: "https://github.com/theabgarg/a11y-panel",
     npm: "a11y-panel",
+    demo: "/projects/a11y-panel",
   },
 ];

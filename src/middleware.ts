@@ -4,11 +4,8 @@ export function middleware(request: NextRequest) {
   const hostname = request.headers.get('host') || '';
   const url = request.nextUrl.clone();
 
-  if (hostname.startsWith('portfolio.')) {
-    if (url.pathname.startsWith('/portfolio')) {
-      return NextResponse.next();
-    }
-    url.pathname = `/portfolio${url.pathname === '/' ? '' : url.pathname}`;
+  if (hostname.startsWith('portfolio.') && url.pathname === '/') {
+    url.pathname = '/portfolio';
     return NextResponse.rewrite(url);
   }
 

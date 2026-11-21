@@ -6,11 +6,11 @@ import styles from "./SiteHeader.module.css";
 import ThemeToggle from "./ThemeToggle";
 
 const NAV_LINKS = [
-  { href: "#demo", label: "Demo" },
-  { href: "#writing", label: "Writing" },
-  { href: "#projects", label: "Projects" },
-  { href: "#experience", label: "Experience" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#demo", label: "Demo" },
+  { href: "/#writing", label: "Writing" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export default function SiteHeader() {
@@ -38,7 +38,7 @@ export default function SiteHeader() {
   return (
     <header className={styles.navShell} ref={headerRef}>
       <nav className={styles.nav} aria-label="Primary">
-        <a href="#main" className={styles.brand}>
+        <a href="/" className={styles.brand}>
           {PROFILE.shortName}
           <span aria-hidden="true">.</span>
         </a>
