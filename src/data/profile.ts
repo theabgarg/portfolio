@@ -28,10 +28,8 @@ export const PROFILE = {
     "Currently building trading UIs at SMC Global Securities: WebSocket feeds, TradingView charts, and keeping the main thread free. I also write Go.",
   avatar: "/images/avatar.jpg",
   githubUsername: "theabgarg",
-  // TODO: add public/resume.pdf
-  resumeUrl: "/resume.pdf",
-  // TODO: replace with the real contact address
-  email: "TODO_EMAIL",
+  resumeUrl:
+    "https://drive.google.com/file/d/1OT9HUP44F-7CoGmz1KzFBlX0Lye4fCoS/view?usp=sharing",
   links: {
     github: "https://github.com/theabgarg",
     linkedin: "https://linkedin.com/in/theabgarg",

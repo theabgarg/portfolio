@@ -1,5 +1,5 @@
 import DemoLoader from "@/components/demo/DemoLoader";
-import { ArrowIcon, FileIcon, GitHubIcon, LinkedInIcon, MailIcon } from "@/components/Icons";
+import { ArrowIcon, FileIcon, GitHubIcon, LinkedInIcon } from "@/components/Icons";
 import SiteHeader from "@/components/SiteHeader";
 import { EXPERIENCE, PROFILE, PROJECTS } from "@/data/profile";
 import { formatPostDate, getPosts } from "@/lib/blog";
@@ -10,8 +10,7 @@ import styles from "./page.module.css";
 const HERO_LINKS = [
   { label: "GitHub", href: PROFILE.links.github, Icon: GitHubIcon, external: true },
   { label: "LinkedIn", href: PROFILE.links.linkedin, Icon: LinkedInIcon, external: true },
-  { label: "Email", href: `mailto:${PROFILE.email}`, Icon: MailIcon, external: false },
-  { label: "Resume (PDF)", href: PROFILE.resumeUrl, Icon: FileIcon, external: false },
+  { label: "Resume", href: PROFILE.resumeUrl, Icon: FileIcon, external: true },
 ];
 
 export default async function HomePage() {
@@ -175,8 +174,13 @@ export default async function HomePage() {
           </ol>
           <p className={styles.sectionFoot}>
             Full detail in the{" "}
-            <a className={styles.textLink} href={PROFILE.resumeUrl}>
-              resume (PDF)
+            <a
+              className={styles.textLink}
+              href={PROFILE.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              resume
             </a>
             .
           </p>
@@ -185,9 +189,14 @@ export default async function HomePage() {
         <section id="contact" className={styles.section} aria-labelledby="contact-title">
           <h2 id="contact-title" className={styles.sectionTitle}>Contact</h2>
           <p className={styles.contactLine}>
-            Hiring for real-time frontend work? Email{" "}
-            <a className={styles.textLink} href={`mailto:${PROFILE.email}`}>
-              {PROFILE.email}
+            Hiring for real-time frontend work?{" "}
+            <a
+              className={styles.textLink}
+              href={PROFILE.links.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Message me on LinkedIn
             </a>
           </p>
         </section>
