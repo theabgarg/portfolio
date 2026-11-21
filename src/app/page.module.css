@@ -343,6 +343,17 @@
   font-size: 0.78rem;
 }
 
+.projectGrid > li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.projectGrid .cardLinks {
+  margin-top: auto;
+  padding-top: 0.85rem;
+}
+
 @media (min-width: 720px) {
   .projectGrid {
     grid-template-columns: 1fr 1fr;

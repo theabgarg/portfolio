@@ -1,7 +1,8 @@
-import { FileIcon, GitHubIcon, LinkedInIcon, MailIcon } from "@/components/Icons";
+import { ArrowIcon, FileIcon, GitHubIcon, LinkedInIcon, MailIcon } from "@/components/Icons";
 import SiteHeader from "@/components/SiteHeader";
 import { EXPERIENCE, PROFILE, PROJECTS } from "@/data/profile";
 import { formatPostDate, getPosts } from "@/lib/blog";
+import { getWeeklyDownloads } from "@/lib/stats";
 import Image from "next/image";
 import styles from "./page.module.css";
 
@@ -13,7 +14,20 @@ const HERO_LINKS = [
 ];
 
 export default async function HomePage() {
-  const posts = await getPosts();
+  const [posts, projects] = await Promise.all([
+    getPosts(),
+    Promise.all(
+      PROJECTS.map(async (project) => {
+        if (!project.npm) return project;
+        const downloads = await getWeeklyDownloads(project.npm);
+        if (downloads === null) return project;
+        return {
+          ...project,
+          metric: { value: downloads.toLocaleString("en-US"), label: "npm downloads last week" },
+        };
+      }),
+    ),
+  ]);
 
   return (
     <div className={styles.pageRoot}>
@@ -83,18 +97,49 @@ export default async function HomePage() {
 
         <section id="projects" className={styles.section} aria-labelledby="projects-title">
           <h2 id="projects-title" className={styles.sectionTitle}>Projects</h2>
-          <div className={styles.cardList}>
-            {PROJECTS.map((project) => (
-              <article key={project.title} className={styles.card}>
+          <ul className={`${styles.cardList} ${styles.projectGrid}`}>
+            {projects.map((project) => (
+              <li key={project.title} className={styles.card}>
+                {project.status && <span className={styles.badge}>{project.status}</span>}
                 <h3 className={styles.cardTitle}>{project.title}</h3>
-                <p className={styles.cardText}>{project.description}</p>
+                <p className={styles.cardText}>{project.pitch}</p>
+                {project.metric && (
+                  <p className={styles.metric}>
+                    <span className={styles.metricValue}>{project.metric.value}</span>
+                    <span className={styles.metricLabel}>{project.metric.label}</span>
+                  </p>
+                )}
+                <ul className={styles.tags} aria-label="Built with">
+                  {project.tags.map((tag) => (
+                    <li key={tag}>{tag}</li>
+                  ))}
+                </ul>
                 <div className={styles.cardLinks}>
-                  {project.repo && <a href={project.repo}>Repo</a>}
-                  {project.url && <a href={project.url}>Live</a>}
+                  {project.repo && (
+                    <a href={project.repo} aria-label={`${project.title} source on GitHub`}>
+                      <GitHubIcon className={styles.icon} />
+                      Repo
+                    </a>
+                  )}
+                  {project.npm && (
+                    <a
+                      href={`https://www.npmjs.com/package/${project.npm}`}
+                      aria-label={`${project.title} on npm`}
+                    >
+                      <ArrowIcon className={styles.icon} />
+                      npm
+                    </a>
+                  )}
+                  {project.demo && (
+                    <a href={project.demo} aria-label={`${project.title} live demo`}>
+                      <ArrowIcon className={styles.icon} />
+                      Live demo
+                    </a>
+                  )}
                 </div>
-              </article>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
 
         <section id="experience" className={styles.section} aria-labelledby="experience-title">

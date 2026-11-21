@@ -7,10 +7,15 @@ export interface ExperienceItem {
 
 export interface ProjectItem {
   title: string;
-  description: string;
+  pitch: string;
   tags: string[];
-  url?: string;
   repo?: string;
+  demo?: string;
+  /** npm package name; its weekly downloads are fetched at build time. */
+  npm?: string;
+  /** Hand-supplied figure for projects without a public counter. */
+  metric?: { value: string; label: string };
+  status?: string;
 }
 
 export const PROFILE = {
@@ -65,13 +70,41 @@ export const EXPERIENCE: ExperienceItem[] = [
   },
 ];
 
+// Only projects a visitor can verify through a public link.
+// TODO: add the PR preview environments pipeline once it has a public repo or write-up.
 export const PROJECTS: ProjectItem[] = [
   {
-    title: "Portfolio Website",
-    description:
-      "This site — a custom Next.js portfolio with dark/light theming.",
-    tags: ["Next.js", "TypeScript", "CSS Modules", "Vercel"],
-    repo: "https://github.com/theabgarg/portfolio",
-    url: "https://theabgarg.com",
+    title: "market-aggregator",
+    pitch:
+      "Go service that fans in live exchange WebSocket feeds, normalizes them, and serves the latest market state over HTTP.",
+    tags: ["Go", "WebSockets", "Goroutines"],
+    repo: "https://github.com/theabgarg/market-aggregator",
+    // TODO: replace with a measured throughput figure
+    metric: { value: "TODO", label: "msgs/sec sustained" },
+  },
+  {
+    title: "Web Worker order book",
+    pitch:
+      "Synthetic market feed parsed and aggregated off the main thread. Prototype for an open-source streaming library.",
+    tags: ["TypeScript", "Web Workers", "React"],
+    demo: "#demo",
+    status: "Planned · prototype live on this page",
+    // TODO: add repo once the library is published
+  },
+  {
+    title: "minyimg",
+    pitch:
+      "Concurrent CLI that compresses JPG, PNG, WebP, GIF and SVG, and never writes a file bigger than the original.",
+    tags: ["Node.js", "CLI", "sharp", "svgo"],
+    repo: "https://github.com/theabgarg/minyimg",
+    npm: "minyimg",
+  },
+  {
+    title: "a11y-panel",
+    pitch:
+      "Drop-in React widget that lets visitors adjust type, spacing and contrast, with preferences saved across visits.",
+    tags: ["React", "TypeScript", "Accessibility"],
+    repo: "https://github.com/theabgarg/a11y-panel",
+    npm: "a11y-panel",
   },
 ];
