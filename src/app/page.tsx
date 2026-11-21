@@ -1,3 +1,4 @@
+import DemoLoader from "@/components/demo/DemoLoader";
 import { ArrowIcon, FileIcon, GitHubIcon, LinkedInIcon, MailIcon } from "@/components/Icons";
 import SiteHeader from "@/components/SiteHeader";
 import { EXPERIENCE, PROFILE, PROJECTS } from "@/data/profile";
@@ -65,6 +66,16 @@ export default async function HomePage() {
               ))}
             </ul>
           </div>
+        </section>
+
+        <section id="demo" className={styles.section} aria-labelledby="demo-title">
+          <h2 id="demo-title" className={styles.sectionTitle}>Live demo</h2>
+          <p className={styles.sectionLead}>
+            A synthetic market feed at the rate you pick. Every message is JSON-parsed, applied to
+            the book, and the depth ladder is re-sorted. The work is the same in both modes; only
+            the thread changes. Turn the worker off and raise the rate to see what that costs.
+          </p>
+          <DemoLoader />
         </section>
 
         <section id="writing" className={styles.section} aria-labelledby="writing-title">

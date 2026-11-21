@@ -1,0 +1,273 @@
+/* Reserve the demo's height up front so lazy-loading causes no layout shift. */
+.slot {
+  min-height: 45.5rem;
+}
+
+.placeholder,
+.demo {
+  border: 1px solid var(--theme-divider);
+  border-radius: 0.9rem;
+  background: var(--theme-card-bg);
+}
+
+.placeholder {
+  height: 45.5rem;
+  display: grid;
+  place-items: center;
+  color: var(--theme-muted);
+  font-size: 0.85rem;
+}
+
+.demo {
+  padding: 1rem;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---- Controls ---- */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.segmented {
+  display: inline-flex;
+  margin: 0;
+  padding: 0.2rem;
+  border: 1px solid var(--theme-divider);
+  border-radius: 999px;
+}
+
+.segment {
+  position: relative;
+  cursor: pointer;
+}
+
+.segment input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.segment span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: var(--theme-secondary);
+}
+
+.segment input:checked + span {
+  background: var(--theme-primary);
+  color: var(--theme-page-bg);
+  font-weight: 600;
+}
+
+.segment input:focus-visible + span {
+  outline: 2px solid var(--theme-focus);
+  outline-offset: 2px;
+}
+
+.rate {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--theme-secondary);
+}
+
+.rate select,
+.play {
+  min-height: 2.5rem;
+  padding: 0 0.8rem;
+  border: 1px solid var(--theme-divider);
+  border-radius: 999px;
+  background: var(--theme-card-bg);
+  color: var(--theme-primary);
+  font: inherit;
+  font-size: 0.8rem;
+}
+
+.play {
+  margin-left: auto;
+  min-width: 5rem;
+  cursor: pointer;
+}
+
+.play:hover {
+  background: var(--theme-card-hover-bg);
+}
+
+/* ---- Book + meters ---- */
+.body {
+  margin-top: 1rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.book {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.book th {
+  padding: 0 0.6rem 0.35rem;
+  text-align: right;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--theme-muted);
+}
+
+.book th:first-child,
+.book td:first-child {
+  text-align: left;
+}
+
+.book td {
+  height: 1.35rem;
+  padding: 0 0.6rem;
+  text-align: right;
+  color: var(--theme-secondary);
+  white-space: nowrap;
+}
+
+.ask {
+  background: linear-gradient(to left, var(--theme-ask-bg) calc(var(--depth, 0) * 100%), transparent 0);
+}
+
+.bid {
+  background: linear-gradient(to left, var(--theme-bid-bg) calc(var(--depth, 0) * 100%), transparent 0);
+}
+
+.ask td:first-child {
+  color: var(--theme-ask);
+}
+
+.bid td:first-child {
+  color: var(--theme-bid);
+}
+
+.spreadRow td {
+  height: 1.8rem;
+  text-align: center !important;
+  color: var(--theme-muted);
+  font-size: 0.72rem;
+  border-top: 1px solid var(--theme-divider);
+  border-bottom: 1px solid var(--theme-divider);
+}
+
+/* On narrow screens the meters go above the book so both stay on screen. */
+/* Rows: 10 asks, the spread row, 10 bids. Phones show the 6 levels nearest the spread. */
+@media (max-width: 719px) {
+  .book tbody tr:nth-child(-n + 4),
+  .book tbody tr:nth-child(n + 18) {
+    display: none;
+  }
+}
+
+.side {
+  order: -1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.meters {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.meter {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--theme-divider);
+  border-radius: 0.6rem;
+}
+
+.meter dt {
+  font-size: 0.7rem;
+  color: var(--theme-muted);
+}
+
+.meter dd {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--theme-primary);
+}
+
+.pulseTrack {
+  position: relative;
+  height: 0.75rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--theme-card-hover-bg);
+}
+
+.pulse {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.pulse span {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-top: -0.275rem;
+  border-radius: 50%;
+  background: var(--theme-primary);
+}
+
+.pulseCaption,
+.status {
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--theme-muted);
+}
+
+.status {
+  color: var(--theme-secondary);
+}
+
+@media (min-width: 720px) {
+  .slot {
+    min-height: 36.2rem;
+  }
+
+  .placeholder {
+    height: 36.2rem;
+  }
+
+  .body {
+    grid-template-columns: 1.25fr 1fr;
+    align-items: start;
+  }
+
+  .side {
+    order: 0;
+  }
+}
