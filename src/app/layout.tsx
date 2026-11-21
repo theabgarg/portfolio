@@ -4,11 +4,14 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
 
+const SITE_TITLE = "Abhishek Garg — Frontend Engineer, Real-Time Trading UIs";
+const SITE_DESCRIPTION =
+  "Abhishek Garg is a frontend engineer building real-time trading interfaces with React, TypeScript, and Web Workers.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://theabgarg.com"),
-  title: "Abhishek | Software Engineer",
-  description:
-    "Abhishek Garg is a Software Engineer with 5+ years of experience building high-performance web applications with React, Next.js, and Golang.",
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   keywords: [
     "Software Engineer",
     "Abhishek Garg",
@@ -19,10 +22,10 @@ export const metadata: Metadata = {
     "Golang",
   ],
   authors: [{ name: PROFILE.name }],
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Abhishek | Software Engineer",
-    description:
-      "Abhishek Garg is a Software Engineer with 5+ years of experience building high-performance web applications with React, Next.js, and Golang.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     type: "website",
     url: "https://theabgarg.com",
     siteName: "Abhishek Portfolio",
@@ -31,15 +34,14 @@ export const metadata: Metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Abhishek | Software Engineer",
+        alt: SITE_TITLE,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Abhishek | Software Engineer",
-    description:
-      "Abhishek Garg is a Software Engineer with 5+ years of experience building high-performance web applications with React, Next.js, and Golang.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     images: ["/og-image.jpg"],
   },
 };

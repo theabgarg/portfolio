@@ -47,12 +47,14 @@ export const PROFILE = {
   banner: "/template.avif",
   githubUsername: "theabgarg",
   blogUrl: "https://blog.theabgarg.com",
-  resumeUrl:
-    "https://drive.google.com/file/d/1OT9HUP44F-7CoGmz1KzFBlX0Lye4fCoS/view?usp=sharing",
+  // TODO: add public/resume.pdf
+  resumeUrl: "/resume.pdf",
+  // TODO: replace with the real contact address
+  email: "TODO_EMAIL",
   heroSummary:
     "Results-driven Software Engineer with 5+ years of experience in architecting and optimizing high-performance web applications.",
   aboutIntro:
-    "I build high-performance financial applications and trading platforms with React.js, Next.js, Node.js, and Golang.",
+    "Frontend engineer building real-time trading interfaces — React, TypeScript, Web Workers.",
   about: [
     "I specialize in end-to-end architecture, bridging complex backend systems with highly optimized, real-time frontend interfaces to deliver scalable, production-ready applications.",
   ],
@@ -212,29 +214,11 @@ export const EDUCATION: EducationItem[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
-    title: "Real-Time Trading Platform",
-    description:
-      "Built from scratch — a high-performance trading platform with live order books, real-time P&L tracking, and WebSocket-driven market data feeds.",
-    tags: ["React.js", "Golang", "WebSocket", "Redux", "Material UI"],
-  },
-  {
     title: "Portfolio Website",
     description:
-      "This site — a custom Next.js portfolio with dark/light theming, animated tech stack carousel, GitHub contributions graph, view counter, and smooth scroll.",
+      "This site — a custom Next.js portfolio with dark/light theming.",
     tags: ["Next.js", "TypeScript", "CSS Modules", "Vercel"],
-    repo: "https://github.com/theabgarg",
+    repo: "https://github.com/theabgarg/portfolio",
     url: "https://theabgarg.com",
-  },
-  {
-    title: "Influencer Marketing Platform",
-    description:
-      "Scalable platform connecting brands with influencers, featuring campaign management, analytics dashboards, and Google OAuth authentication.",
-    tags: ["React.js", "Node.js", "DynamoDB", "AWS", "Google OAuth"],
-  },
-  {
-    title: "Cloud Storage Desktop App",
-    description:
-      "Electron.js + React.js desktop MVP with secure deep-link authentication and SSO integration, file sync, deployed for internal organization use.",
-    tags: ["Electron.js", "React.js", "SSO", "TypeScript"],
   },
 ];

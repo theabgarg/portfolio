@@ -1,56 +1,12 @@
 "use client";
 
-import GitHubContributions from "@/components/GitHubContributions";
 import SmoothScroll from "@/components/SmoothScroll";
 import ThemeToggle from "@/components/ThemeToggle";
 import { EDUCATION, EXPERIENCE, PROFILE, PROJECTS } from "@/data/profile";
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { IconType } from "react-icons";
-import {
-  SiDocker,
-  SiExpress,
-  SiGit,
-  SiGo,
-  SiJavascript,
-  SiMongodb,
-  SiNextdotjs,
-  SiNodedotjs,
-  SiPostgresql,
-  SiPrisma,
-  SiPython,
-  SiReact,
-  SiRedis,
-  SiTailwindcss,
-  SiTypescript,
-} from "react-icons/si";
 import { FaAws, FaGithub, FaLinkedin } from "react-icons/fa6";
 import styles from "./page.module.css";
-
-interface StackItem {
-  icon: IconType;
-  name: string;
-  color: string;
-}
-
-const STACK_ITEMS: StackItem[] = [
-  { icon: SiNextdotjs, name: "Next.js", color: "#f5f5f5" },
-  { icon: SiReact, name: "React", color: "#61dafb" },
-  { icon: SiTypescript, name: "TypeScript", color: "#3178c6" },
-  { icon: SiJavascript, name: "JavaScript", color: "#f7df1e" },
-  { icon: SiNodedotjs, name: "Node.js", color: "#5fa04e" },
-  { icon: SiExpress, name: "Express", color: "#bfbfbf" },
-  { icon: SiTailwindcss, name: "Tailwind", color: "#38bdf8" },
-  { icon: SiPostgresql, name: "PostgreSQL", color: "#336791" },
-  { icon: SiMongodb, name: "MongoDB", color: "#47a248" },
-  { icon: SiDocker, name: "Docker", color: "#2496ed" },
-  { icon: SiRedis, name: "Redis", color: "#dc382d" },
-  { icon: SiPrisma, name: "Prisma", color: "#9ca3af" },
-  { icon: SiGit, name: "Git", color: "#f05032" },
-  { icon: SiPython, name: "Python", color: "#3776ab" },
-  { icon: FaAws, name: "AWS", color: "#ff9900" },
-  { icon: SiGo, name: "Golang", color: "#00add8" },
-];
 
 export default function PortfolioPage() {
   const [views, setViews] = useState<number | null>(null);
@@ -252,37 +208,7 @@ export default function PortfolioPage() {
             </div>
           </section>
 
-          <section id="stack" className={styles.section}>
-            <h2 className={styles.sectionTitle}>Tech Stack</h2>
-            <p className={styles.muted}>
-              Tools and technologies I use to ship products.
-            </p>
-            <div className={styles.stackMarquee}>
-              <div className={styles.stackTrack}>
-                {[...STACK_ITEMS, ...STACK_ITEMS].map((item, index) => {
-                  const Icon = item.icon;
-                  return (
-                    <article
-                      key={`${item.name}-${index}`}
-                      className={styles.stackItem}
-                    >
-                      <div className={styles.stackIcon}>
-                        <Icon style={{ color: item.color }} />
-                      </div>
-                      <span>{item.name}</span>
-                    </article>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
 
-          <section id="contributions" className={styles.section}>
-            <h2 className={styles.sectionTitle}>
-              GitHub Contributions @{PROFILE.githubUsername}
-            </h2>
-            <GitHubContributions username={PROFILE.githubUsername} />
-          </section>
 
           <section id="projects" className={styles.section}>
             <h2 className={styles.sectionTitle}>Projects</h2>
@@ -385,41 +311,14 @@ export default function PortfolioPage() {
           <section id="contact" className={styles.section}>
             <h2 className={styles.sectionTitle}>Contact</h2>
             <p className={styles.muted}>
-              If you reached here, let&apos;s connect and build something
-              meaningful.
+              Hiring for real-time frontend work? Email me at{" "}
+              <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>.
             </p>
-            <div className={styles.contactButtons}>
-              <a
-                className={styles.cta}
-                href={
-                  PROFILE.socialLinks[1]?.url ?? PROFILE.socialLinks[0]?.url
-                }
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Connect on LinkedIn"
-              >
-                <FaLinkedin aria-hidden="true" />
-                Connect on LinkedIn
-              </a>
-            </div>
           </section>
         </main>
 
         <footer className={styles.footer}>
           <div className={`${styles.container} ${styles.footerInner}`}>
-            <p className={styles.footerCopy}>Let&apos;s connect</p>
-            <div className={styles.footerLinks}>
-              {PROFILE.socialLinks.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {social.name}
-                </a>
-              ))}
-            </div>
             <p className={styles.footerCopy}>
               © {new Date().getFullYear()} {PROFILE.shortName}
             </p>
