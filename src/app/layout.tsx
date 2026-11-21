@@ -63,6 +63,9 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

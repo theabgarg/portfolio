@@ -1,0 +1,137 @@
+.navShell {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--theme-nav-border);
+  background: color-mix(in srgb, var(--theme-page-bg) 92%, transparent);
+  backdrop-filter: blur(12px) saturate(125%);
+}
+
+.nav {
+  margin: 0 auto;
+  max-width: 52rem;
+  padding: 0 1.5rem;
+  min-height: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-size: 1.5rem;
+  color: var(--theme-primary);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.navLinks {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  margin: 0 0 0 auto;
+  padding: 0;
+}
+
+.navLinks a {
+  font-size: 0.92rem;
+  color: var(--theme-secondary);
+  white-space: nowrap;
+}
+
+.navLinks a:hover {
+  color: var(--theme-primary);
+}
+
+.navActions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.bar {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--theme-primary);
+  transition:
+    transform 0.22s ease,
+    opacity 0.22s ease;
+}
+
+.barOpen1 {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.barOpen2 {
+  opacity: 0;
+}
+
+.barOpen3 {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+.mobileMenu {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 1.5rem 0.75rem;
+  border-top: 1px solid var(--theme-divider);
+}
+
+.mobileMenu li + li {
+  border-top: 1px solid var(--theme-divider);
+}
+
+.mobileMenu a {
+  display: block;
+  padding: 0.75rem 0;
+  font-size: 0.95rem;
+  color: var(--theme-secondary);
+}
+
+.mobileMenu a:hover {
+  color: var(--theme-primary);
+}
+
+@media (max-width: 720px) {
+  .navLinks {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .mobileMenu {
+    display: block;
+  }
+}
+
+@media (max-width: 560px) {
+  .nav,
+  .mobileMenu {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
