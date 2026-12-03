@@ -23,11 +23,14 @@ export const PROFILE = {
   name: "Abhishek Garg",
   shortName: "Abhishek",
   role: "Frontend Engineer",
+  siteUrl: "https://theabgarg.com",
   tagline:
     "Frontend engineer building real-time trading interfaces — React, TypeScript, Web Workers.",
   heroNote:
-    "Currently building trading UIs at SMC Global Securities: WebSocket feeds, TradingView charts, and keeping the main thread free. I also write Go.",
+    "Currently building trading UIs: WebSocket feeds, TradingView charts, and keeping the main thread free. I also write Go.",
   avatar: "/images/avatar.jpg",
+  /** 4:5 crop of the avatar with the site's muted tone baked in. */
+  portrait: "/images/portrait.jpg",
   githubUsername: "theabgarg",
   resumeUrl:
     "https://drive.google.com/file/d/1OT9HUP44F-7CoGmz1KzFBlX0Lye4fCoS/view?usp=sharing",
@@ -65,6 +68,26 @@ export const EXPERIENCE: ExperienceItem[] = [
     highlights: [
       "Built an influencer marketing platform on React, Node.js, DynamoDB, and AWS.",
       "Improved system throughput by 22% through performance tuning.",
+    ],
+  },
+];
+
+// Shown as compact one-liners: real work, but outside the real-time frontend focus.
+export const EARLIER_EXPERIENCE: ExperienceItem[] = [
+  {
+    title: "Software Developer, part-time (remote)",
+    company: "Mycheapfare",
+    period: "Jan 2021 – Mar 2021",
+    highlights: [
+      "Built a flight-booking site with search, booking, status tracking and payments, plus a CRM with role-based access and booking-status emails.",
+    ],
+  },
+  {
+    title: "Web Development Intern",
+    company: "SaaS Labs",
+    period: "Jun 2019 – Aug 2019",
+    highlights: [
+      "Built a web app that aggregates software reviews from multiple sources, with a PHP and MySQL backend kept fresh by cron jobs.",
     ],
   },
 ];

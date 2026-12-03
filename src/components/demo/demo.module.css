@@ -5,9 +5,11 @@
 
 .placeholder,
 .demo {
-  border: 1px solid var(--theme-divider);
-  border-radius: 0.9rem;
-  background: var(--theme-card-bg);
+  border: 1px solid var(--theme-edge-weak);
+  border-radius: 6px;
+  background:
+    radial-gradient(ellipse 60% 40% at 100% 0%, var(--theme-glow-soft), transparent 70%),
+    linear-gradient(180deg, var(--theme-surface-hi), var(--theme-surface-lo));
 }
 
 .placeholder {
@@ -19,7 +21,7 @@
 }
 
 .demo {
-  padding: 1rem;
+  padding: clamp(1rem, 3vw, 2rem);
 }
 
 .srOnly {
@@ -63,16 +65,18 @@
   display: inline-flex;
   align-items: center;
   min-height: 2.25rem;
-  padding: 0 0.9rem;
+  padding: 0 1rem;
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--theme-secondary);
 }
 
 .segment input:checked + span {
-  background: var(--theme-primary);
+  background: linear-gradient(120deg, var(--theme-accent-light), var(--theme-accent) 55%, var(--theme-accent-deep));
   color: var(--theme-page-bg);
-  font-weight: 600;
+  font-weight: 400;
 }
 
 .segment input:focus-visible + span {
@@ -83,8 +87,10 @@
 .rate {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  font-size: 0.8rem;
+  gap: 0.6rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--theme-secondary);
 }
 
@@ -94,20 +100,29 @@
   padding: 0 0.8rem;
   border: 1px solid var(--theme-divider);
   border-radius: 999px;
-  background: var(--theme-card-bg);
+  background: transparent;
   color: var(--theme-primary);
   font: inherit;
   font-size: 0.8rem;
+  letter-spacing: 0.08em;
+}
+
+.rate select option {
+  background: var(--theme-page-bg);
 }
 
 .play {
   margin-left: auto;
-  min-width: 5rem;
+  min-width: 5.5rem;
   cursor: pointer;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: background 0.3s ease, border-color 0.3s ease;
 }
 
 .play:hover {
-  background: var(--theme-card-hover-bg);
+  border-color: var(--theme-card-hover-border);
 }
 
 /* ---- Book + meters ---- */
@@ -127,11 +142,12 @@
 }
 
 .book th {
-  padding: 0 0.6rem 0.35rem;
+  padding: 0 0.6rem 0.5rem;
   text-align: right;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--theme-muted);
 }
@@ -198,22 +214,26 @@
 }
 
 .meter {
-  padding: 0.6rem 0.75rem;
+  padding: 0.85rem 1rem;
   border: 1px solid var(--theme-divider);
-  border-radius: 0.6rem;
+  border-radius: 4px;
+  background: var(--theme-surface-lo);
 }
 
 .meter dt {
-  font-size: 0.7rem;
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   color: var(--theme-muted);
 }
 
 .meter dd {
-  margin: 0.15rem 0 0;
-  font-family: var(--font-mono);
-  font-size: 1.2rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  margin: 0.3rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 400;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
   color: var(--theme-primary);
 }
 
@@ -223,6 +243,7 @@
   overflow: hidden;
   border-radius: 999px;
   background: var(--theme-card-hover-bg);
+  box-shadow: inset 0 0 0 1px var(--theme-divider);
 }
 
 .pulse {
@@ -239,13 +260,13 @@
   height: 0.55rem;
   margin-top: -0.275rem;
   border-radius: 50%;
-  background: var(--theme-primary);
+  background: var(--theme-accent);
 }
 
 .pulseCaption,
 .status {
-  font-size: 0.76rem;
-  line-height: 1.5;
+  font-size: 0.85rem;
+  line-height: 1.6;
   color: var(--theme-muted);
 }
 

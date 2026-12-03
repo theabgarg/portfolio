@@ -1,7 +1,9 @@
 .back {
   display: inline-block;
-  margin-bottom: 1rem;
-  font-size: 0.85rem;
+  margin-bottom: 2rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
   color: var(--theme-secondary);
 }
 
@@ -10,14 +12,18 @@
 }
 
 .title {
-  font-size: clamp(2rem, 5vw, 2.75rem);
-  line-height: 1.1;
+  margin-bottom: 1.25rem;
+  font-size: clamp(3rem, 9vw, 5rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
 }
 
 .prose {
+  max-width: 40rem;
   color: var(--theme-secondary);
-  font-size: 0.92rem;
-  line-height: 1.7;
+  font-size: 1rem;
+  line-height: 1.8;
 }
 
 .prose + .prose {
@@ -37,8 +43,8 @@
   display: grid;
   gap: 0.35rem;
   color: var(--theme-secondary);
-  font-size: 0.9rem;
-  line-height: 1.6;
+  font-size: 1rem;
+  line-height: 1.75;
 }
 
 .list strong {
@@ -50,7 +56,7 @@
   padding: 0.9rem 1rem;
   overflow-x: auto;
   border: 1px solid var(--theme-divider);
-  border-radius: 0.7rem;
+  border-radius: 2px;
   background: var(--theme-card-bg);
   font-family: var(--font-mono);
   font-size: 0.8rem;
@@ -61,13 +67,13 @@
 .tableWrap {
   overflow-x: auto;
   border: 1px solid var(--theme-divider);
-  border-radius: 0.7rem;
+  border-radius: 2px;
 }
 
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.84rem;
+  font-size: 0.9rem;
 }
 
 .table caption {
@@ -87,9 +93,9 @@
 }
 
 .table th {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-size: 0.64rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--theme-muted);
 }
@@ -100,8 +106,8 @@
 }
 
 .table tbody th {
-  font-size: 0.84rem;
-  font-weight: 600;
+  font-size: 0.9rem;
+  font-weight: 500;
   letter-spacing: 0;
   text-transform: none;
   color: var(--theme-primary);
@@ -128,7 +134,7 @@
 .figure {
   margin: 0;
   border: 1px solid var(--theme-divider);
-  border-radius: 0.7rem;
+  border-radius: 2px;
   overflow: hidden;
   background: var(--theme-card-bg);
 }
@@ -153,18 +159,19 @@
 .sample {
   padding: 1.25rem;
   border: 1px solid var(--theme-divider);
-  border-radius: 0.9rem;
+  border-radius: 2px;
   background: var(--theme-card-bg);
 }
 
 .sample h3 {
-  font-size: 1.15rem;
+  font-size: 1.6rem;
+  font-weight: 400;
 }
 
 .sample p {
   margin-top: 0.6rem;
   color: var(--theme-secondary);
-  font-size: 0.92rem;
+  font-size: 1rem;
   line-height: 1.7;
 }
 
@@ -183,14 +190,14 @@
 .sampleRow img {
   width: 4.5rem;
   height: 4.5rem;
-  border-radius: 1rem;
+  border-radius: 50%;
   object-fit: cover;
   flex-shrink: 0;
 }
 
 .note {
-  margin-top: 0.75rem;
-  font-size: 0.8rem;
+  margin-top: 1rem;
+  font-size: 0.88rem;
   color: var(--theme-muted);
   line-height: 1.6;
 }

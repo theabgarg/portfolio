@@ -1,0 +1,74 @@
+.buddy {
+  --buddy-outline: rgba(255, 255, 255, 0.55);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  display: none;
+  pointer-events: none;
+  will-change: transform;
+  filter: drop-shadow(0 0 0.6px var(--buddy-outline)) drop-shadow(0 0 0.6px var(--buddy-outline));
+}
+
+:global(.light) .buddy {
+  --buddy-outline: rgba(0, 0, 0, 0.35);
+}
+
+/* Only for mouse users who haven't asked for reduced motion. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .buddy[data-ready="true"] {
+    display: block;
+  }
+}
+
+.buddy svg {
+  display: block;
+  overflow: visible;
+}
+
+.shadow {
+  fill: rgba(0, 0, 0, 0.28);
+}
+
+:global(.light) .shadow {
+  fill: rgba(0, 0, 0, 0.14);
+}
+
+.breathe,
+.eyes {
+  transform-box: fill-box;
+}
+
+.breathe {
+  transform-origin: 50% 100%;
+}
+
+.buddy[data-idle="true"] .breathe {
+  animation: breathe 2.4s ease-in-out infinite;
+}
+
+.eyes {
+  transform-origin: 50% 50%;
+  animation: blink 4.2s infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.015, 0.975);
+  }
+}
+
+@keyframes blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}

@@ -6,15 +6,23 @@ import { PROFILE } from "@/data/profile";
 import { getWeeklyDownloads } from "@/lib/stats";
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 
 const TITLE = "a11y-panel";
 const PITCH =
   "Drop-in React widget that lets visitors adjust type, spacing and contrast, with preferences saved across visits.";
 
 export const metadata: Metadata = {
-  title: `${TITLE}: React accessibility widget — ${PROFILE.name}`,
+  title: `${TITLE}: React accessibility widget`,
   description: `${PITCH} Try the live widget on this page.`,
   alternates: { canonical: "/projects/a11y-panel" },
+  openGraph: {
+    title: `${TITLE}: React accessibility widget — ${PROFILE.name}`,
+    description: `${PITCH} Try the live widget on this page.`,
+    url: "/projects/a11y-panel",
+    type: "article",
+    siteName: PROFILE.name,
+  },
 };
 
 const FEATURES = [
@@ -69,7 +77,7 @@ export default async function A11yPanelPage() {
           <p>
             Real-time trading screens pack prices, sizes and alerts into a small space. Readers who
             need larger text, more line spacing or stronger contrast should not have to fight the
-            layout to get it. <a href="/#demo">This link</a> shows how link highlighting looks.
+            layout to get it. <Link href="/#demo">This link</Link> shows how link highlighting looks.
           </p>
           <div className={styles.sampleRow}>
             <Image src={PROFILE.avatar} alt="Portrait of Abhishek Garg" width={72} height={72} />

@@ -1,6 +1,7 @@
+import { PROFILE } from "@/data/profile";
 import type { MetadataRoute } from "next";
 
-const BASE_URL = "https://theabgarg.com";
+const BASE_URL = PROFILE.siteUrl;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

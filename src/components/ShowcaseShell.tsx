@@ -1,7 +1,8 @@
 import base from "@/app/page.module.css";
-import { ArrowIcon, GitHubIcon } from "@/components/Icons";
+import { ArrowIcon } from "@/components/Icons";
 import SiteHeader from "@/components/SiteHeader";
 import { PROFILE } from "@/data/profile";
+import Link from "next/link";
 import styles from "./showcase.module.css";
 
 interface ShowcaseShellProps {
@@ -27,9 +28,9 @@ export default function ShowcaseShell({
       <SiteHeader />
 
       <main id="main" className={`${base.page} ${base.container}`}>
-        <a href="/#projects" className={styles.back}>
+        <Link href="/#projects" className={styles.back}>
           ← All projects
-        </a>
+        </Link>
         <h1 className={styles.title}>{title}</h1>
         <p className={base.tagline}>{pitch}</p>
         {weeklyDownloads !== null && (
@@ -40,12 +41,12 @@ export default function ShowcaseShell({
         )}
         <div className={base.cardLinks}>
           <a href={repo}>
-            <GitHubIcon className={base.icon} />
             Repo<span className={base.srOnly}> for {title} on GitHub</span>
+            <ArrowIcon className={base.arrow} />
           </a>
           <a href={`https://www.npmjs.com/package/${npm}`}>
-            <ArrowIcon className={base.icon} />
             npm<span className={base.srOnly}> package {title}</span>
+            <ArrowIcon className={base.arrow} />
           </a>
         </div>
 

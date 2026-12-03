@@ -11,9 +11,16 @@ const PITCH =
   "Concurrent CLI that compresses JPG, PNG, WebP, GIF and SVG, and never writes a file bigger than the original.";
 
 export const metadata: Metadata = {
-  title: `${TITLE}: image compression CLI — ${PROFILE.name}`,
+  title: `${TITLE}: image compression CLI`,
   description: `${PITCH} Measured before/after results on real images.`,
   alternates: { canonical: "/projects/minyimg" },
+  openGraph: {
+    title: `${TITLE}: image compression CLI — ${PROFILE.name}`,
+    description: `${PITCH} Measured before/after results on real images.`,
+    url: "/projects/minyimg",
+    type: "article",
+    siteName: PROFILE.name,
+  },
 };
 
 // Settings as implemented in minyimg@1.0.1 (dist/index.js).

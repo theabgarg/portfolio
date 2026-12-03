@@ -1,6 +1,7 @@
 "use client";
 
 import { PROFILE } from "@/data/profile";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import styles from "./SiteHeader.module.css";
 import ThemeToggle from "./ThemeToggle";
@@ -38,10 +39,10 @@ export default function SiteHeader() {
   return (
     <header className={styles.navShell} ref={headerRef}>
       <nav className={styles.nav} aria-label="Primary">
-        <a href="/" className={styles.brand}>
+        <Link href="/" className={styles.brand}>
           {PROFILE.shortName}
           <span aria-hidden="true">.</span>
-        </a>
+        </Link>
         <ul className={styles.navLinks}>
           {NAV_LINKS.map((link) => (
             <li key={link.href}>
