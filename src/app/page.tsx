@@ -1,11 +1,15 @@
-import DemoLoader from "@/components/demo/DemoLoader";
 import { ArrowIcon } from "@/components/Icons";
 import SiteHeader from "@/components/SiteHeader";
 import { EARLIER_EXPERIENCE, EXPERIENCE, PROFILE, PROJECTS } from "@/data/profile";
 import { formatPostDate, getPosts } from "@/lib/blog";
 import { getWeeklyDownloads } from "@/lib/stats";
+import type { Metadata } from "next";
 import Image from "next/image";
 import styles from "./page.module.css";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const HERO_LINKS = [
   { label: "GitHub", href: PROFILE.links.github },
@@ -124,27 +128,11 @@ export default async function HomePage() {
         </div>
 
         <section
-          id="demo"
-          className={`${styles.section} ${styles.container}`}
-          aria-labelledby="demo-title"
-        >
-          <SectionHead id="demo-title" index={1} kicker="Runs in your browser">
-            Live demo
-          </SectionHead>
-          <p className={styles.sectionLead}>
-            A synthetic market feed at the rate you pick. Every message is JSON-parsed, applied to
-            the book, and the depth ladder is re-sorted. The work is the same in both modes; only
-            the thread changes. Turn the worker off and raise the rate to see what that costs.
-          </p>
-          <DemoLoader />
-        </section>
-
-        <section
           id="writing"
           className={`${styles.section} ${styles.container}`}
           aria-labelledby="writing-title"
         >
-          <SectionHead id="writing-title" index={2} kicker="From the blog">
+          <SectionHead id="writing-title" index={1} kicker="From the blog">
             Writing
           </SectionHead>
           <div className={styles.writingGrid}>
@@ -197,7 +185,7 @@ export default async function HomePage() {
           className={`${styles.section} ${styles.container}`}
           aria-labelledby="projects-title"
         >
-          <SectionHead id="projects-title" index={3} kicker="Open source">
+          <SectionHead id="projects-title" index={2} kicker="Open source">
             Projects
           </SectionHead>
           <ul className={`${styles.cardList} ${styles.projectGrid}`}>
@@ -253,7 +241,7 @@ export default async function HomePage() {
           className={`${styles.section} ${styles.container}`}
           aria-labelledby="experience-title"
         >
-          <SectionHead id="experience-title" index={4} kicker={`Since ${careerStartYear}`}>
+          <SectionHead id="experience-title" index={3} kicker={`Since ${careerStartYear}`}>
             Experience
           </SectionHead>
           <ol className={styles.expList}>
@@ -277,6 +265,7 @@ export default async function HomePage() {
                 <div className={styles.expBody}>
                   <h3 className={styles.expTitle}>
                     {item.company}
+                    <span className={styles.srOnly}>, </span>
                     <span className={styles.expRoleInline}>{item.title}</span>
                   </h3>
                   <p className={styles.expSummary}>{item.highlights[0]}</p>
@@ -359,9 +348,11 @@ function SectionHead({
   return (
     <header className={styles.sectionHead}>
       <h2 id={id} className={styles.sectionTitle}>
-        <span className={styles.sectionIndex} aria-hidden="true">
-          {String(index).padStart(2, "0")}
-        </span>
+        <span
+          className={styles.sectionIndex}
+          data-index={String(index).padStart(2, "0")}
+          aria-hidden="true"
+        />
         {children}
       </h2>
       <p className={styles.kicker}>{kicker}</p>

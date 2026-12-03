@@ -7,7 +7,7 @@ import styles from "./SiteHeader.module.css";
 import ThemeToggle from "./ThemeToggle";
 
 const NAV_LINKS = [
-  { href: "/#demo", label: "Demo" },
+  { href: "/demo", label: "Demo" },
   { href: "/#writing", label: "Writing" },
   { href: "/#projects", label: "Projects" },
   { href: "/#experience", label: "Experience" },

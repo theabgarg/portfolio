@@ -1,7 +1,7 @@
 import base from "@/app/page.module.css";
 import ShowcaseShell, { CodeBlock } from "@/components/ShowcaseShell";
 import styles from "@/components/showcase.module.css";
-import { PROFILE } from "@/data/profile";
+import { pageMetadata } from "@/lib/seo";
 import { getWeeklyDownloads } from "@/lib/stats";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -10,18 +10,11 @@ const TITLE = "minyimg";
 const PITCH =
   "Concurrent CLI that compresses JPG, PNG, WebP, GIF and SVG, and never writes a file bigger than the original.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: `${TITLE}: image compression CLI`,
   description: `${PITCH} Measured before/after results on real images.`,
-  alternates: { canonical: "/projects/minyimg" },
-  openGraph: {
-    title: `${TITLE}: image compression CLI — ${PROFILE.name}`,
-    description: `${PITCH} Measured before/after results on real images.`,
-    url: "/projects/minyimg",
-    type: "article",
-    siteName: PROFILE.name,
-  },
-};
+  path: "/projects/minyimg",
+});
 
 // Settings as implemented in minyimg@1.0.1 (dist/index.js).
 const FORMATS = [
@@ -88,6 +81,7 @@ export default async function MinyimgPage() {
     <ShowcaseShell
       title={TITLE}
       pitch={PITCH}
+      path="/projects/minyimg"
       repo="https://github.com/theabgarg/minyimg"
       npm="minyimg"
       weeklyDownloads={downloads}

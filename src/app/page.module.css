@@ -371,6 +371,11 @@ a:hover .arrow,
   font-style: italic;
 }
 
+/* Generated content, so the number isn't read as part of the heading text. */
+.sectionIndex::before {
+  content: attr(data-index);
+}
+
 .kicker {
   padding-bottom: 0.4rem;
 }

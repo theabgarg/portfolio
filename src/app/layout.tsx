@@ -59,7 +59,6 @@ export const metadata: Metadata = {
   authors: [{ name: PROFILE.name, url: SITE_URL }],
   creator: PROFILE.name,
   category: "technology",
-  alternates: { canonical: "/" },
   robots: {
     index: true,
     follow: true,

@@ -2,12 +2,15 @@ import base from "@/app/page.module.css";
 import { ArrowIcon } from "@/components/Icons";
 import SiteHeader from "@/components/SiteHeader";
 import { PROFILE } from "@/data/profile";
+import { breadcrumbLd, JsonLd, PERSON_REF } from "@/lib/seo";
 import Link from "next/link";
 import styles from "./showcase.module.css";
 
 interface ShowcaseShellProps {
   title: string;
   pitch: string;
+  /** Site path of this page, e.g. "/projects/minyimg". */
+  path: string;
   repo: string;
   npm: string;
   weeklyDownloads: number | null;
@@ -18,6 +21,7 @@ interface ShowcaseShellProps {
 export default function ShowcaseShell({
   title,
   pitch,
+  path,
   repo,
   npm,
   weeklyDownloads,
@@ -25,6 +29,23 @@ export default function ShowcaseShell({
 }: ShowcaseShellProps) {
   return (
     <div className={base.pageRoot}>
+      <JsonLd
+        data={[
+          {
+            "@type": "SoftwareSourceCode",
+            name: title,
+            description: pitch,
+            url: `${PROFILE.siteUrl}${path}`,
+            codeRepository: repo,
+            sameAs: [`https://www.npmjs.com/package/${npm}`],
+            author: PERSON_REF,
+          },
+          breadcrumbLd([
+            { name: "Projects", path: "/#projects" },
+            { name: title, path },
+          ]),
+        ]}
+      />
       <SiteHeader />
 
       <main id="main" className={`${base.page} ${base.container}`}>
