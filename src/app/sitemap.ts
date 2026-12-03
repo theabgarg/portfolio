@@ -1,14 +1,10 @@
+import { PROFILE } from "@/data/profile";
 import type { MetadataRoute } from "next";
 
-const BASE_URL = "https://theabgarg.com";
+// No lastModified: a build timestamp on every URL teaches Google to ignore it.
+// changefreq and priority are ignored by Google, so they are left out too.
+const PATHS = ["", "/demo", "/projects/a11y-panel", "/projects/minyimg"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: BASE_URL,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-  ];
+  return PATHS.map((path) => ({ url: `${PROFILE.siteUrl}${path}` }));
 }

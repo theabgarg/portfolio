@@ -70,7 +70,7 @@ export default function ThemeProvider({ children }: { children: React.ReactNode 
         animatingRef.current = true;
         overlay.getAnimations().forEach(a => a.cancel());
 
-        overlay.style.backgroundColor = next === 'light' ? '#fafafa' : '#050505';
+        overlay.style.backgroundColor = next === 'light' ? '#f4efe4' : '#0b0a08';
         overlay.style.opacity = '0';
         overlay.style.display = 'block';
 
