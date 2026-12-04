@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   allowedDevOrigins: ['http://localhost:3000'],
   poweredByHeader: false,
+  // Stop `next dev` from rewriting AGENTS.md (it is hand-written).
+  agentRules: false,
   images: {
     // AVIF first: roughly half the bytes of JPEG for the portrait.
     formats: ["image/avif", "image/webp"],
