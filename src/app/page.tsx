@@ -300,7 +300,7 @@ export default async function HomePage() {
               Contact
             </h2>
             <p className={styles.contactLine}>
-              Hiring for real-time frontend work? <em>Let&rsquo;s talk.</em>
+              Hiring for real-time systems work? <em>Let&rsquo;s talk.</em>
             </p>
             <a
               className={styles.buttonPrimary}
