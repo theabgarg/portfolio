@@ -53,7 +53,7 @@ export default async function OpengraphImage() {
         <div style={{ display: "flex", flexDirection: "column", maxWidth: 640 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 18, color: BRASS, fontSize: 22, letterSpacing: 6 }}>
             <div style={{ width: 48, height: 1, background: BRASS }} />
-            FRONTEND ENGINEER
+            SOFTWARE ENGINEER
           </div>
           <div style={{ display: "flex", flexDirection: "column", marginTop: 26, fontSize: 118, lineHeight: 0.95 }}>
             <span>{firstName}</span>
