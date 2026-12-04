@@ -34,9 +34,9 @@ const mono = IBM_Plex_Mono({
 });
 
 const SITE_URL = PROFILE.siteUrl;
-const SITE_TITLE = "Abhishek Garg — Frontend Engineer, Real-Time Trading UIs";
+const SITE_TITLE = "Abhishek Garg — Software Engineer, Real-Time Trading UIs";
 const SITE_DESCRIPTION =
-  "Abhishek Garg is a frontend engineer at SMC Global Securities building real-time trading UIs with React, TypeScript and Web Workers. Demos, projects, resume.";
+  "Abhishek Garg is a software engineer at SMC Global Securities building real-time trading UIs with React, TypeScript and Web Workers. Demos, projects, resume.";
 
 // The Open Graph / Twitter image comes from ./opengraph-image.tsx.
 export const metadata: Metadata = {
@@ -47,8 +47,7 @@ export const metadata: Metadata = {
   keywords: [
     "Abhishek Garg",
     "theabgarg",
-    "Frontend Engineer",
-    "Frontend Developer",
+    "Software Engineer",
     "React Developer",
     "TypeScript Developer",
     "Real-time trading UI",

@@ -22,10 +22,10 @@ export interface ProjectItem {
 export const PROFILE = {
   name: "Abhishek Garg",
   shortName: "Abhishek",
-  role: "Frontend Engineer",
+  role: "Software Engineer",
   siteUrl: "https://theabgarg.com",
   tagline:
-    "Frontend engineer building real-time trading interfaces — React, TypeScript, Web Workers.",
+    "Software engineer building real-time trading interfaces — React, TypeScript, Web Workers.",
   heroNote:
     "Currently building trading UIs: WebSocket feeds, TradingView charts, and keeping the main thread free. I also write Go.",
   avatar: "/images/avatar.jpg",
